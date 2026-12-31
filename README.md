@@ -1,5 +1,7 @@
 # RAGScope
 
+[![CI](https://github.com/ameniarouri-ops/RAGScope/actions/workflows/ci.yml/badge.svg)](https://github.com/ameniarouri-ops/RAGScope/actions/workflows/ci.yml)
+
 RAGScope is a practical evaluation lab for Retrieval-Augmented Generation (RAG) systems. It loads JSONL examples, validates them, computes transparent baseline quality signals, and writes JSON/CSV reports. An optional Ragas backend provides model-based metrics.
 
 ## Quick start
