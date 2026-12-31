@@ -1,9 +1,11 @@
 """Report aggregation and serialization."""
 from __future__ import annotations
+
 import csv
 import json
 from pathlib import Path
 from typing import Any
+
 
 def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
     names = ["answer_token_f1", "question_coverage", "context_relevance", "context_coverage"]
@@ -15,6 +17,7 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
             "scored_examples": len(values),
         }
     return {"example_count": len(results), "metrics": metrics}
+
 
 def write_report(results: list[dict[str, Any]], output_path: str | Path) -> tuple[Path, Path]:
     json_path = Path(output_path)
