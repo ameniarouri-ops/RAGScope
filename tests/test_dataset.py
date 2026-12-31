@@ -11,14 +11,16 @@ def test_validate_record_adds_defaults():
     assert row["reference"] is None
     assert row["reference_contexts"] == []
 
+
 def test_missing_required_field_is_rejected():
     with pytest.raises(DatasetError, match="missing required field"):
         validate_record({"question": "What?", "contexts": []}, 3)
 
+
 def test_load_dataset_reads_jsonl(tmp_path):
     path = tmp_path / "examples.jsonl"
     payload = json.dumps({"question": "Q", "answer": "A", "contexts": []}) + "\n"
-    path.write_text(payload, encoding="utf-8)
+    path.write_text(payload, encoding="utf-8")
     assert len(load_dataset(path)) == 1
 
 
