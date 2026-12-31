@@ -1,6 +1,8 @@
 """Optional Ragas adapter, isolated from the dependency-free baseline."""
 from __future__ import annotations
+
 from typing import Any
+
 
 def evaluate_with_ragas(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     try:
