@@ -1,11 +1,14 @@
 """Dataset loading and validation for RAGScope."""
 from __future__ import annotations
+
 import json
 from pathlib import Path
 from typing import Any
 
+
 class DatasetError(ValueError):
     """Raised when an evaluation dataset is malformed."""
+
 
 def validate_record(record: Any, line_number: int) -> dict[str, Any]:
     if not isinstance(record, dict):
@@ -16,7 +19,9 @@ def validate_record(record: Any, line_number: int) -> dict[str, Any]:
     for field in ("question", "answer"):
         if not isinstance(record[field], str) or not record[field].strip():
             raise DatasetError(f"Line {line_number}: '{field}' must be a non-empty string.")
-    if not isinstance(record["contexts"], list) or not all(isinstance(x, str) for x in record["contexts"]):
+    if not isinstance(record["contexts"], list) or not all(
+        isinstance(x, str) for x in record["contexts"]
+    ):
         raise DatasetError(f"Line {line_number}: 'contexts' must be a list of strings.")
     if record.get("reference") is not None and not isinstance(record["reference"], str):
         raise DatasetError(f"Line {line_number}: 'reference' must be a string or null.")
@@ -30,6 +35,7 @@ def validate_record(record: Any, line_number: int) -> dict[str, Any]:
     normalized.setdefault("reference", None)
     normalized.setdefault("reference_contexts", [])
     return normalized
+
 
 def load_dataset(path: str | Path) -> list[dict[str, Any]]:
     dataset_path = Path(path)
