@@ -1,12 +1,16 @@
 """Deterministic lexical baseline metrics; these are proxies, not semantic judgments."""
 from __future__ import annotations
+
 import re
 from collections import Counter
 from typing import Any
+
 TOKEN_PATTERN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+
 
 def tokenize(text: str) -> list[str]:
     return TOKEN_PATTERN.findall(text.lower())
+
 
 def _coverage(target: list[str], evidence: list[str]) -> float | None:
     if not target:
@@ -15,6 +19,7 @@ def _coverage(target: list[str], evidence: list[str]) -> float | None:
     matched = sum(min(count, evidence_counts[token]) for token, count in target_counts.items())
     return matched / sum(target_counts.values())
 
+
 def _f1(reference: list[str], prediction: list[str]) -> float | None:
     if not reference or not prediction:
         return None
@@ -22,6 +27,7 @@ def _f1(reference: list[str], prediction: list[str]) -> float | None:
     if precision is None or recall is None or precision + recall == 0:
         return 0.0
     return 2 * precision * recall / (precision + recall)
+
 
 def evaluate_record(record: dict[str, Any]) -> dict[str, Any]:
     question_tokens = tokenize(record["question"])
@@ -36,6 +42,7 @@ def evaluate_record(record: dict[str, Any]) -> dict[str, Any]:
         "context_relevance": _coverage(question_tokens, context_tokens),
         "context_coverage": _coverage(reference_tokens, context_tokens),
     }
+
 
 def evaluate_dataset(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [evaluate_record(record) for record in records]
